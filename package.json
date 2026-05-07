@@ -1,0 +1,33 @@
+{
+  "name": "assignment-iot",
+  "version": "1.0.0",
+  "description": "An IoT dashboard for monitoring and controlling a simulated ESP32 device, built with Node.js and Express.",
+  "main": "server/src/server.js",
+  "scripts": {
+    "start": "node server/src/server.js",
+    "dev": "nodemon server/src/server.js"
+  },
+  "keywords": [
+    "iot",
+    "mqtt",
+    "express",
+    "mongodb",
+    "dashboard",
+    "node.js"
+  ],
+  "author": "Fatima Alkashaf <fa223ns@student.lnu.se>",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "mongoose": "^9.6.1",
+    "mqtt": "^5.15.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  },
+  "engines": {
+    "node": ">=22.7.0"
+  }
+}
