@@ -1,6 +1,7 @@
 {
   "name": "assignment-iot",
   "version": "1.0.0",
+  "type": "module",
   "description": "An IoT dashboard for monitoring and controlling a simulated ESP32 device, built with Node.js and Express.",
   "main": "server/src/server.js",
   "scripts": {

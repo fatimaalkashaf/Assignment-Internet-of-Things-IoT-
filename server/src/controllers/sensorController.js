@@ -15,7 +15,7 @@ export const getSensorReadings = async (req, res) => {
     // Fetches readings from the last 30 minutes, sorted by timestamp ascending.
     const readings = await SensorReading.find({
       serverTimestamp: { $gte: thirtyMinutesAgo }
-    }).sort({ serverTimestamp })
+    }).sort({ serverTimestamp: 1 })
 
     res.json(readings)
   } catch (error) {
