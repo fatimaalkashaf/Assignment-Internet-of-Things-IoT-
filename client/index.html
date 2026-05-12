@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IoT Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="dashboard">
+    <h1 class="dashboard__titel">IoT Temperature Dashboard</h1>
+
+    <section class="dashboard__chart">
+      <h2 class="dashboard__subtitle">Temperature (last 30 minutes)</h2>
+      <canvas id="temperatureChart"></canvas>
+    </section>
+
+    <section class="dashboard__controls">
+      <h2 class="dashboard__subtitle">LED Control</h2>
+      <div class="led-control">
+        <span class="led-control__status" id="ledStatus">LED is OFF</span>
+        <button class="led-control__button led-control__button--on" id="ledOnButton">Turn ON</button>
+        <button class="led-control__button led-control__button--off" id="ledOffButton">Turn OFF</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
