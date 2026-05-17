@@ -73,7 +73,7 @@ export const addDataPoint = (chart, timestamp, value) => {
  * Fetches the historical sensor data from the REST API.
  * Populates the chart on page load.
  *
- * @param {Chart} chart - The chart instance. 
+ * @param {Chart} chart - The chart instance.
  */
 export const loadHistoricalData = async (chart) => {
   try {
