@@ -14,6 +14,11 @@ const onSensorMessage = (chart, message) => {
   addDataPoint(chart, new Date().toISOString(), data.value)
 }
 
+/**
+ * Initializes the MQTT client, subscribes to the sensor topic and sets up LED controls.
+ *
+ * @param {Chart} chart - The chart instance.
+ */
 export const initializeMqttClient = (chart) => {
   const client = mqtt.connect(MQTT_BROKER_URL)
 
