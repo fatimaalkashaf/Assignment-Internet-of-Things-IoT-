@@ -1,5 +1,5 @@
 import { MqttClient } from 'mqtt'
-import { LED_TOPIC } from './config'
+import { LED_TOPIC } from './config.js'
 
 /**
  * Updates the LED status text in the UI.
