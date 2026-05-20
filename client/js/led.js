@@ -1,4 +1,3 @@
-import { MqttClient } from 'mqtt'
 import { LED_TOPIC } from './config.js'
 
 /**

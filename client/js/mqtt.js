@@ -1,7 +1,6 @@
 import { MQTT_BROKER_URL, SENSOR_TOPIC } from './config.js'
 import { addDataPoint } from './chart.js'
 import { initializeLedControls } from './led.js'
-import mqtt from 'mqtt'
 
 /**
  * Handles the incoming MQTT sensor messages and updates the chart.

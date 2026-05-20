@@ -4,6 +4,8 @@ import dotenv from 'dotenv'
 import { connectToDatabase } from './config/database.js'
 import { initializeMqttClient } from './mqtt/mqttClient.js'
 import sensorRoutes from './routes/sensorRoutes.js'
+import path from 'path'
+import { fileURLToPath } from 'url'
 
 dotenv.config()
 
@@ -13,6 +15,11 @@ const PORT = process.env.PORT || 3000
 // Middleware
 app.use(cors())
 app.use(express.json())
+
+// Serves the static files from the client folder
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
+app.use(express.static(path.join(__dirname, '../../client')))
 
 // Routes
 app.use('/api', sensorRoutes)

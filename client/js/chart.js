@@ -1,4 +1,4 @@
-import { API_URL, MAX_DATA_POINTS } from './config'
+import { API_URL, MAX_DATA_POINTS } from './config.js'
 
 /**
  * Formats a timestamp into a readable time string.
@@ -37,7 +37,7 @@ export const initializeChart = () => {
       scales: {
         x: {
           ticks: {
-            macTicksLimit: 10
+            maxTicksLimit: 10
           }
         },
         y: {
