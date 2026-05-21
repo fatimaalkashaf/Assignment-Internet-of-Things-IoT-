@@ -1,0 +1,88 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Times New Roman', Times, serif;
+  background-color: white;
+  color: black;
+}
+
+.dashboard {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.dashboard__title {
+  font-size: 2rem;
+  color: black;
+  margin-bottom: 30px;
+  border-bottom: 2px solid lightskyblue;
+  padding-bottom: 10px;
+}
+
+.dashboard__subtitle {
+  font-size: 1.2rem;
+  color: black;
+  margin-bottom: 15px;
+}
+
+.dashboard__chart {
+  background-color: white;
+  border: 1px solid black;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 30px;
+}
+
+.dashboard__controls {
+  background-color: white;
+  border: 1px solid black;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.led-control {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.led-control__status {
+  font-size: 1rem;
+  color: black;
+}
+
+.led-control__status--on {
+  color: lightskyblue;
+  font-weight: bold;
+}
+
+.led-control__button {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.led-control__button--on {
+  background-color: green;
+  color: white;
+}
+
+.led-control__button--on:hover {
+  background-color: darkgreen;
+}
+
+.led-control__button--off {
+  background-color: red;
+  color: white;
+}
+
+.led-control__button--off:hover {
+  background-color: darkred;
+}
