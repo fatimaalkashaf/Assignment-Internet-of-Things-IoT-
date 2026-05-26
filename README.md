@@ -75,58 +75,60 @@ If you use additional sensors or controls, document all related topics and paylo
 Include the following sections in your report:
 
 ### 1) Project Links
-- **Live Dashboard URL:** [Link to deployed frontend, e.g. Vercel/Netlify/Cumulus]
-- **Wokwi Simulation URL:** [Public Wokwi project link]
-- **Backend/Database URL:** [Link to deployed backend stack, if applicable]
-- **Repository URL:** [Link to your source code]
+- **Live Dashboard URL:** [https://energetic-reverence-production.up.railway.app/]
+- **Wokwi Simulation URL:** [https://wokwi.com/projects/464825216338266113]
+- **Repository URL:** [https://gitlab.lnu.se/1dv027/student/fa223ns/assignment-iot]
 
 ### 2) Project Overview
 Briefly describe:
-- What your project does.
-- Which hardware/sensors you simulated.
-- What the dashboard allows the user to monitor/control.
+- My project is an end-to-end IoT pipeline that simulates a temperature sensor device and visualizes the data (last 30 minutes) in a real-time web dashboard.
+- The simulated hardware that I used was an ESP32 microcontroller that is connected to a DHT22 temperature sensor and a red LED light. The device is built and run in Wokwi, and every two seconds, the device reads the temperature from the DHT22 sensor and publishes it as an JSON payload to the MQTT broker.
+- So with other words, the dashboard allows the user to monitor the current and historical temperature over the last 30 minutes. Besides that it also allows the user to remotely toggle the LED on the simulated device by sending command messages back to the device through the broker.
 
 ### 3) Architecture and Data Flow
-Explain how data moves through your system:
-- Wokwi device -> MQTT broker -> processing layer/database -> dashboard.
-- Dashboard -> MQTT command topic -> device action.
+The data flows through the system in the following way:
 
-Use the placeholder below and replace it with your own architecture screenshot or diagram:
+First the Wokwi device publishes sensor readings to the MQTT broker every two seconds. The Node.js backend then subscribes to the same broker, receives each message, appends a server-side timestamp, and stores it in the MongoDB database that is also hosted on Railway. When the dashboard then loads, it fetches the last 30 minutes of temperature data from the backend through a REST API call and shows it as a line chart. The dashboard also connects directly to the MQTT broker over WebSocket so it can receive live updates and append them to the chart in real-time. When the user then clicks on the LED control buttons, the dashboard publishes a command message to the broker, that the Wokwi device receives and uses to toggle the LED light.
 
-```md
-[Insert architecture diagram or screenshot here]
-```
-
-Your diagram must explicitly label the communication protocols used between components (for example MQTT, WebSocket, HTTP/HTTPS).
-
-Example Mermaid diagram (you can copy and adapt):
-
-```mermaid
-flowchart TD
-  A[Wokwi Device] -->|MQTT publish: sensor data| B[MQTT Broker]
-  B -->|sensor data| C[Backend Service]
-  C --> D[(Database)]
-  C -->|REST API| E[Web Dashboard]
-  E <-->|WebSocket, realtid| C
-  E -->|send command| C
-  C -->|MQTT publish: command| B
-  B -->|control message| A
-```
+<img src="Architecture.png" alt="Architecture" width="600">
 
 ### 4) Database Strategy
 Document:
-- **Database chosen:** (for example InfluxDB, MongoDB, TimescaleDB)
-- **Data model:** measurement/collection/table structure
-- **Time-series considerations:** retention, indexing, query strategy, aggregation, etc.
+- **Database chosen:** MongoDB
+- **Data model:** It is a single collection that is called `sensorreadings`, with the following schema:
+  - `value` (Number) - Shows the temperature reading in Celsius.
+  - `serverTimestamp` (Date) - Shows the time that the server received and stored the reading.
+- **Time-series considerations:** The data is retrieved by filtering on `serverTimestamp` for readings within the last 30 minutes, and sorted in ascending order.
 
 ### 5) MQTT Topics and Payload Documentation
-List all topics used and provide example payloads. This should be precise enough to serve as integration documentation for your device and dashboard communication.
+#### Sensor Data
+- **Topic:** `lnu/iot/fa223ns/sensor`
+- **Direction:** Wokwi --> MQTT Broker --> Backend
+- **Payload:**
+```json
+{
+  "value": 24.0,
+  "timestamp": 42
+}
+```
+#### LED Command
+- **Topic:** `lnu/iot/fa223ns/command/led`
+- **Direction:** Dashboard --> MQTT Broker --> Wokwi
+- **Payload:** `state: true` turns the LED on, `state: false` turns the LED off.
+```json
+{
+  "state": true
+}
+```
 
 ### 6) Reflection
 Answer the following:
 1. Which frontend technologies did you choose, and why?
+The frontend technologies that I chose was Vanilla HTML, CSS, and JavaScript without any framework because I didn't want to add any unnecessary complexity for myself, I just wanted to focus on completing all of the mandatory issues. For the chart I used Chart.js that I also used in the WT assignment, and which also integrates well with JavaScript. Then for the real-time MQTT communication I used mqtt.js over WebSocket, and that is loaded via CDN.
 2. How does handling real-time MQTT data over WebSockets differ from a standard REST API workflow?
+If I have understood it right, with a REST API the client sends a request and have to wait for a response, so with other words the communication is initiated by the client. With MQTT over WebSocket on the other hand, the connections is persistent and the broker pushes the messages to the client as they arrive. The dashboard does not need to check the server for new data, instead it reacts to the incoming messages instantly.
 3. What was the most challenging integration step (hardware, broker, backend, database, frontend), and how did you solve it?
+The most challenging part for me was getting started with the hardware simulation because concepts like microcontrollers, sensors, and circuit wiring were completely new to me. Besides that I think it was also challenging to understand how to wire the ESP32 to the DHT22 and the LED in Wokwi, and writing the Arduino code to connect to the MQTT broker took also some attempts. I solved this by going through the course material for this assignment again, reading other documentation about IoT/Wokwi, and also asking Claude a little bit.
 
 ## Hand-in Instructions
 

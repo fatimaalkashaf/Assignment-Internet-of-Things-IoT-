@@ -57,6 +57,8 @@ export const initializeChart = () => {
  * @param {number} value - The temperature value.
  */
 export const addDataPoint = (chart, timestamp, value) => {
+  document.getElementById('noDataMessage').style.display = 'none'
+
   chart.data.labels.push(formatTime(timestamp))
   chart.data.datasets[0].data.push(value)
 
@@ -80,9 +82,16 @@ export const loadHistoricalData = async (chart) => {
     const response = await fetch(API_URL)
     const readings = await response.json()
 
-    readings.forEach((reading) => {
-      addDataPoint(chart, reading.serverTimestamp, reading.value)
-    })
+    const noDataMessage = document.getElementById('noDataMessage')
+
+    if (readings.length === 0) {
+      noDataMessage.style.display = 'block'
+    } else {
+      noDataMessage.style.display = 'none'
+      readings.forEach((reading) => {
+        addDataPoint(chart, reading.serverTimestamp, reading.value)
+      })
+    }
   } catch (error) {
     console.error('Failed to load historical data:', error.message)
   }

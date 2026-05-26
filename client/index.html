@@ -8,11 +8,12 @@
 </head>
 <body>
   <main class="dashboard">
-    <h1 class="dashboard__titel">IoT Temperature Dashboard</h1>
+    <h1 class="dashboard__title">IoT Temperature Dashboard</h1>
 
     <section class="dashboard__chart">
       <h2 class="dashboard__subtitle">Temperature (last 30 minutes)</h2>
       <canvas id="temperatureChart"></canvas>
+      <p class="dashboard__no-data" id="noDataMessage">No data available yet. Waiting for sensor readings...</p>
     </section>
 
     <section class="dashboard__controls">

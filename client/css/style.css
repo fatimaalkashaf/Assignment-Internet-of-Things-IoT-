@@ -45,6 +45,14 @@ body {
   padding: 20px;
 }
 
+.dashboard__no-data {
+  text-align: center;
+  color: gray;
+  font-size: 0.9rem;
+  padding: 20px 0;
+  display: none;
+}
+
 .led-control {
   display: flex;
   align-items: center;
