@@ -78,6 +78,7 @@ Include the following sections in your report:
 - **Live Dashboard URL:** [https://energetic-reverence-production.up.railway.app/]
 - **Wokwi Simulation URL:** [https://wokwi.com/projects/464825216338266113]
 - **Repository URL:** [https://gitlab.lnu.se/1dv027/student/fa223ns/assignment-iot]
+- **Demo URL:** [https://youtu.be/2OZGpBw1XGc]
 
 ### 2) Project Overview
 Briefly describe:
